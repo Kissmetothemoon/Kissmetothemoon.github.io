@@ -17,7 +17,7 @@ permalink: /
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="https://x.com/kiss_tothemoon">X · @kiss_tothemoon</a>
-        <a href="https://www.douyin.com/search/kissmetothemoon?type=user">Douyin · kissmetothemoon</a>
+        <a href="https://www.douyin.com/user/MS4wLjABAAAA8cnsA7Uh2KaHoVrkqyjtc7Rtn8PvaF9T3MgYzR6EKIKU6Y5YaC514rhnTFYbHAu5">Douyin · kissmetothemoon</a>
       </nav>
       <nav class="profile-links" aria-label="Email addresses">
         <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
