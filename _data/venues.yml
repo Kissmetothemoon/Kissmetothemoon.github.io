@@ -7,3 +7,15 @@
 
 "Vision":
   color: "#009f36"
+
+"AAAI":
+  url: https://aaai.org/conference/aaai/
+  color: "#245846"
+
+"DATE":
+  url: https://www.date-conference.com/
+  color: "#345d80"
+
+"ASP-DAC":
+  url: https://www.aspdac.com/aspdac2027/
+  color: "#754b39"

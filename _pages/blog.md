@@ -16,6 +16,8 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
+<link rel="stylesheet" href="{{ '/assets/styles/research.css' | relative_url | bust_file_cache }}">
+
 <div class="post">
 
 {% assign blog_name_size = site.blog_name | size %}

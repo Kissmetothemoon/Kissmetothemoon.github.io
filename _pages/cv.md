@@ -1,12 +1,27 @@
 ---
-layout: cv
+layout: page
 permalink: /cv/
 title: CV
-nav: false # 填好 _data/cv.yml 后改回 true
+description: Yuannuo Feng · Research CV
+nav: true
 nav_order: 5
-cv_pdf: /assets/pdf/example_pdf.pdf # you can also use external links here
-cv_format: rendercv # options: rendercv, jsonresume
-description: This is a description of the page. You can modify it in '_pages/cv.md'. You can also change or remove the top pdf download button.
-toc:
-  sidebar: left
 ---
+
+<link rel="stylesheet" href="{{ '/assets/styles/research.css' | relative_url | bust_file_cache }}">
+
+## Affiliations
+
+- **Beihang University**, Beijing · PhD student
+- **ByteDance-PH** · Research internship
+
+## Research
+
+Efficient language model inference, multilingual speculative decoding, diffusion language models, and analog in-memory computing.
+
+[GitHub](https://github.com/Kissmetothemoon) · [Google Scholar](https://scholar.google.com/citations?user=3PW4loAAAAAJ) · [yanruo.f@gmail.com](mailto:yanruo.f@gmail.com)
+
+## Conference papers
+
+<div class="publications">
+{% bibliography --query @inproceedings %}
+</div>

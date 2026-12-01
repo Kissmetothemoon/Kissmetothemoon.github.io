@@ -7,6 +7,8 @@ nav: true
 nav_order: 2
 ---
 
+<link rel="stylesheet" href="{{ '/assets/styles/research.css' | relative_url | bust_file_cache }}">
+
 <!-- _pages/publications.md -->
 
 <!-- Bibsearch Feature -->

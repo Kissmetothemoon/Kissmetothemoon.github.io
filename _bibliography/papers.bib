@@ -1,19 +1,51 @@
 ---
 ---
 
+@inproceedings{feng2026asd,
+  abbr          = {AAAI},
+  bibtex_show   = {true},
+  title         = {Approximate Speculative Decoding},
+  author        = {Feng, Yuannuo and Peng, Zegang and Xie, Yuxin and Ye, Yubing and Chen, Yizhe and Yao, Wenshuai and Zhou, Wenyong and Kang, Wang},
+  booktitle     = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year          = {2027},
+  note          = {Accepted},
+  html          = {https://arxiv.org/abs/2608.03447},
+  eprint        = {2608.03447},
+  archivePrefix = {arXiv},
+  code          = {https://github.com/Kissmetothemoon/ASD},
+  selected      = {true},
+  abstract      = {Speculative decoding accelerates autoregressive generation by verifying a draft block with a target model in parallel. Under standard greedy verification, decoding stops at the first draft token that differs from the target argmax, discarding the remaining target-scored suffix. Although accepting such a mismatch changes the decoding trajectory, it can make a contiguous suffix reusable when its tokens remain target-greedy under the realized prefix. In this paper, we introduce Approximate Speculative Decoding (ASD), a training-free verifier that replaces binary first-mismatch truncation with budgeted longest-prefix selection. ASD accepts selected mismatches subject to a local target-logit regret gate, a per-block exception cap, and a persistent request-level regret budget, then reuses the contiguous target-greedy suffix without additional approximate decisions or target-model forward passes. ASD requires neither a new draft model nor fine-tuning, and exactly reduces to standard greedy verification when the budget is zero. Experiments show that ASD improves fixed-workload throughput by 3.05%-15.26% over matched strict verification and averages a 7.78% gain across seven Qwen3-14B + DSpark-14B tasks. On DeepSeek-V4-Flash (284B) with DSpark it also raises verifier-side acceptance by roughly 10%-16% on GSM8K and MATH-500 in an FP4-to-FP8 compatibility setting.}
+}
+
 @inproceedings{feng2027beyond,
   abbr          = {DATE},
   bibtex_show   = {true},
   title         = {Beyond Autoregression: Diffusion Language Model is All Analog In-Memory Computing Need},
-  author        = {Feng, Yuanuo and Ye, Yubing and Chen, Yizhe and Yao, Wenshuai and Wong, Ngai and Zhou, Wenyong and Kang, Wang},
+  author        = {Feng, Yuannuo and Ye, Yubing and Chen, Yizhe and Yao, Wenshuai and Wong, Ngai and Zhou, Wenyong and Kang, Wang},
   booktitle     = {Design, Automation \& Test in Europe Conference (DATE)},
   year          = {2027},
-  note          = {Accepted. Yuanuo Feng and Yubing Ye contributed equally.},
+  note          = {Accepted. Yuannuo Feng and Yubing Ye contributed equally.},
   eprint        = {2611.32223},
   archivePrefix = {arXiv},
   html          = {https://arxiv.org/abs/2611.32223},
   pdf           = {https://arxiv.org/pdf/2611.32223},
   selected      = {true}
+}
+
+@inproceedings{feng2026assert,
+  abbr          = {ASP-DAC},
+  bibtex_show   = {true},
+  title         = {ASSERT: Adaptive Stochastic Sampling for Robust Diffusion Models on Analog Compute-in-Memory Hardware},
+  author        = {Feng, Yuannuo and Chen, Yizhe and Yao, Wenshuai and Xie, Yuxin and Wong, Ngai and Zhou, Wenyong and Kang, Wang},
+  booktitle     = {32nd Asia and South Pacific Design Automation Conference (ASP-DAC)},
+  year          = {2027},
+  html          = {https://easychair.org/smart-program/ASP-DAC2027/2027-01-28.html#talk:329561},
+  pdf           = {https://arxiv.org/pdf/2609.00955},
+  eprint        = {2609.00955},
+  archivePrefix = {arXiv},
+  note          = {Accepted},
+  selected      = {true},
+  abstract      = {Diffusion models achieve strong image generation quality but incur high iterative denoising costs. Analog compute-in-memory (CIM) can accelerate matrix-vector multiplications, yet spatial memory variations perturb weights and accumulate during sampling. Unlike conventional neural networks, diffusion models' temporal sensitivity to hardware noise remains underexplored. We investigate diffusion inference using a noise model calibrated and validated against measurements collected from multiple physical CIM chips. Our results show that the early, high-noise denoising stage is substantially more vulnerable than the final refinement stage. A first-order trajectory analysis attributes this behavior to the repeated propagation of correlated prediction errors induced by a fixed hardware mapping. Based on this observation, we propose ASSERT, a training-free sampler that uses higher stochasticity early and smoothly transitions to deterministic denoising. The injected stochasticity changes subsequent activation trajectories and thereby reduces their alignment with persistent spatial errors. Across the evaluated settings, ASSERT achieves up to 2.58x lower FID than deterministic DDIM on high-resolution datasets and 7.68x lower FID in the CIFAR-10 step-count study, without changing model parameters or the number of network evaluations.}
 }
 
 @misc{feng2026setcommit,
@@ -60,32 +92,6 @@
   archivePrefix = {arXiv},
   selected      = {true},
   abstract      = {Analog compute-in-memory (CIM) arrays have emerged as a promising substrate for energy-efficient LLM inference, particularly for weight-stationary computations in linear layers. However, extending analog CIM to attention mechanisms introduces a fundamental challenge: KV cache operations demand repeated in-situ weight updates, and the resulting mismatch with the weight-stationary paradigm exposes dynamic computations to significant hardware noise, a critical problem that remains largely unexplored. In this paper, we present the first systematic study of dynamic attention computation on analog CIM arrays, revealing that initial and recent tokens exhibit disproportionate vulnerability to hardware noise. Motivated by this token-level insight, we propose a hierarchical token protection strategy that keeps sink tokens and a sliding recent-token window on a higher-precision digital path while processing the bulk KV cache on analog CIM. A co-designed scheduler combines analog programming, ownership transition, and bulk-MVM tile formation to bound digital overhead. Evaluations on nine LLMs show that our approach lowers average perplexity under analog noise from 33.91 to 11.95, close to the clean baseline of 11.06, while improving dynamic-KV programming-row utilization from 23.1% to 91.2%.}
-}
-
-@misc{feng2026asd,
-  abbr          = {arXiv},
-  bibtex_show   = {true},
-  title         = {Approximate Speculative Decoding},
-  author        = {Feng, Yuannuo and Peng, Z. and Xie, Y. and Ye, Y. and Chen, Y. and Yao, W. and Zhou, W. and Kang, W.},
-  year          = {2026},
-  eprint        = {2608.03447},
-  archivePrefix = {arXiv},
-  code          = {https://github.com/Kissmetothemoon/ASD},
-  selected      = {true},
-  abstract      = {Speculative decoding accelerates autoregressive generation by verifying a draft block with a target model in parallel. Under standard greedy verification, decoding stops at the first draft token that differs from the target argmax, discarding the remaining target-scored suffix. Although accepting such a mismatch changes the decoding trajectory, it can make a contiguous suffix reusable when its tokens remain target-greedy under the realized prefix. In this paper, we introduce Approximate Speculative Decoding (ASD), a training-free verifier that replaces binary first-mismatch truncation with budgeted longest-prefix selection. ASD accepts selected mismatches subject to a local target-logit regret gate, a per-block exception cap, and a persistent request-level regret budget, then reuses the contiguous target-greedy suffix without additional approximate decisions or target-model forward passes. ASD requires neither a new draft model nor fine-tuning, and exactly reduces to standard greedy verification when the budget is zero. Experiments show that ASD improves fixed-workload throughput by 3.05%-15.26% over matched strict verification and averages a 7.78% gain across seven Qwen3-14B + DSpark-14B tasks. On DeepSeek-V4-Flash (284B) with DSpark it also raises verifier-side acceptance by roughly 10%-16% on GSM8K and MATH-500 in an FP4-to-FP8 compatibility setting.}
-}
-
-@misc{feng2026assert,
-  abbr          = {ASP-DAC},
-  bibtex_show   = {true},
-  title         = {ASSERT: Adaptive Stochastic Sampling for Robust Diffusion Models on Analog Compute-in-Memory Hardware},
-  author        = {Feng, Yuannuo and Chen, Yizhe and Yao, Wenshuai and Xie, Yuxin and Wong, Ngai and Zhou, Wenyong and Kang, Wang},
-  year          = {2026},
-  eprint        = {2609.00955},
-  archivePrefix = {arXiv},
-  note          = {Accepted by ASP-DAC 2027},
-  selected      = {true},
-  abstract      = {Diffusion models achieve strong image generation quality but incur high iterative denoising costs. Analog compute-in-memory (CIM) can accelerate matrix-vector multiplications, yet spatial memory variations perturb weights and accumulate during sampling. Unlike conventional neural networks, diffusion models' temporal sensitivity to hardware noise remains underexplored. We investigate diffusion inference using a noise model calibrated and validated against measurements collected from multiple physical CIM chips. Our results show that the early, high-noise denoising stage is substantially more vulnerable than the final refinement stage. A first-order trajectory analysis attributes this behavior to the repeated propagation of correlated prediction errors induced by a fixed hardware mapping. Based on this observation, we propose ASSERT, a training-free sampler that uses higher stochasticity early and smoothly transitions to deterministic denoising. The injected stochasticity changes subsequent activation trajectories and thereby reduces their alignment with persistent spatial errors. Across the evaluated settings, ASSERT achieves up to 2.58x lower FID than deterministic DDIM on high-resolution datasets and 7.68x lower FID in the CIFAR-10 step-count study, without changing model parameters or the number of network evaluations.}
 }
 
 @inproceedings{feng2025hpd,
