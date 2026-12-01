@@ -13,9 +13,13 @@ permalink: /
       <h1>Yuannuo Feng <span lang="zh-Hans">冯源诺</span></h1>
       <p class="intro-text">I study how language models generate text efficiently, from the tokens a drafter proposes to the noise a memory chip introduces.</p>
       <p class="intro-role">PhD student at Beihang University and intern at ByteDance-PH.</p>
-      <nav class="profile-links" aria-label="Research profiles and contact">
+      <nav class="profile-links" aria-label="Research and social profiles">
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+        <a href="https://x.com/kiss_tothemoon">X · @kiss_tothemoon</a>
+        <a href="https://www.douyin.com/search/kissmetothemoon?type=user">Douyin · kissmetothemoon</a>
+      </nav>
+      <nav class="profile-links" aria-label="Email addresses">
         <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
         <a href="mailto:ynfeng@buaa.edu.cn">ynfeng@buaa.edu.cn</a>
       </nav>

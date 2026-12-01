@@ -114,6 +114,9 @@ html[data-theme="dark"] {
   align-items: center;
   gap: 0.35rem 1.2rem;
 }
+.profile-links + .profile-links {
+  margin-top: 0.55rem;
+}
 .profile-links a,
 .paper-links a,
 .section-heading > a,
