@@ -7,13 +7,15 @@ tags: [llm-inference, diffusion-language-models]
 categories: [research]
 ---
 
+<link rel="stylesheet" href="{{ '/assets/styles/research.css' | relative_url | bust_file_cache }}">
+
 Diffusion language models (DLMs) generate many token positions in parallel, which is exactly what makes them attractive for low-latency inference. But parallelism creates a decision that autoregressive decoding never faces: at each denoising step, **which predictions should be committed, and which positions should stay revisable?** This post summarizes **SetCommit**, a training-free commitment layer that answers this question as a set-selection problem. Code: [github.com/Kissmetothemoon/SetCommit](https://github.com/Kissmetothemoon/SetCommit) (MIT).
 
 ## Why independent confidence is not enough
 
 Most decoders commit positions independently, ranked by confidence or a related token-level score. In few-step decoding this breaks down in two ways:
 
-- **Joint inconsistency.** Tokens that look reliable one by one can be unreliable *together*. Committing a mutually inconsistent set leaves the model with a state it cannot repair in the few updates that remain.
+- **Joint inconsistency.** Tokens that look reliable one by one can be unreliable _together_. Committing a mutually inconsistent set leaves the model with a state it cannot repair in the few updates that remain.
 - **Lost conditioning.** Fixing nearby uncertain positions too early prevents them from benefiting from context revealed by later denoising steps.
 
 The failure is not about any single token's confidence — it is about the **set**. So SetCommit selects the set directly.
@@ -22,7 +24,7 @@ The failure is not about any single token's confidence — it is about the **set
 
 SetCommit sits between the model forward pass and the host's state update. It adds no forward pass, no training, and no architectural change.
 
-1. **Risk-aware set selection.** From the host's candidate budget, SetCommit chooses a commitment set that trades off individual token reliability against a *local joint commitment risk* over the selected neighborhood. Rather than taking the top-k most confident positions, it prefers sets whose members are individually reliable and mutually compatible.
+1. **Risk-aware set selection.** From the host's candidate budget, SetCommit chooses a commitment set that trades off individual token reliability against a _local joint commitment risk_ over the selected neighborhood. Rather than taking the top-k most confident positions, it prefers sets whose members are individually reliable and mutually compatible.
 2. **Budget-neutral local exchanges.** During denoising, newly revealed context can make an earlier commitment look vulnerable. SetCommit performs bounded local exchanges — replacing a weak earlier commitment with a more reliable alternative — while keeping the host's net commitment quota unchanged (`new_commits - remasked = upstream_quota`).
 3. **Host contract preservation.** The selector only edits the commit/remask set. Fast-dLLM keeps ownership of its dual cache, replacement-position refresh, threshold stopping, and block boundaries; Native sampling and the entropy-bounded (EB) sampler keep their own scheduling rules. This is why SetCommit composes with system-side and schedule-side accelerators instead of competing with them.
 
@@ -36,7 +38,7 @@ Evaluated with **LLaDA-8B** and **Dream-7B** on GSM8K, MATH-500, MBPP, and Human
 - **1.44–1.74x** geometric-mean incremental speedups at common quality targets.
 - A representative matched-quality point: LLaDA-8B on GSM8K reaches the quality target at **48 evaluations with SetCommit vs. 64 with native decoding** (73.1% → 74.2%).
 
-Because the host quota and forward count are preserved, these gains are directly attributable to *which* positions are committed, not to extra compute.
+Because the host quota and forward count are preserved, these gains are directly attributable to _which_ positions are committed, not to extra compute.
 
 ## Reproducing
 

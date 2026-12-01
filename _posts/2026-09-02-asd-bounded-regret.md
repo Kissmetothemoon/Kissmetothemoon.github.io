@@ -7,11 +7,13 @@ tags: [llm-inference, speculative-decoding]
 categories: [research]
 ---
 
+<link rel="stylesheet" href="{{ '/assets/styles/research.css' | relative_url | bust_file_cache }}">
+
 Speculative decoding accelerates LLM inference by letting a small draft model propose tokens that a large target model verifies in parallel. But the standard acceptance rule is stricter than it needs to be — and the waste is measurable. This post summarizes the design of **ASD (Approximate Speculative Decoding)**, a bounded-regret acceptance policy, and what it buys in practice. Code: [github.com/Kissmetothemoon/ASD](https://github.com/Kissmetothemoon/ASD) (Apache-2.0).
 
 ## The inefficiency of strict verification
 
-Under strict greedy verification, the first draft token that disagrees with the target model's argmax discards the *entire* remaining draft suffix. In practice, many rejected tokens are nearly as good as the argmax — the target logit gap is tiny — yet they take the whole suffix down with them. The draft model's work is wasted, and the mean accepted length (hence throughput) suffers.
+Under strict greedy verification, the first draft token that disagrees with the target model's argmax discards the _entire_ remaining draft suffix. In practice, many rejected tokens are nearly as good as the argmax — the target logit gap is tiny — yet they take the whole suffix down with them. The draft model's work is wasted, and the mean accepted length (hence throughput) suffers.
 
 ## A bounded-regret acceptance policy
 
@@ -31,11 +33,11 @@ Three design decisions kept the integration honest:
 
 Setup: Qwen3-14B with a block7 draft model, 8×NVIDIA L20 (46 GB), torch 2.8.0+cu128, `temperature=0`, `num_speculative_tokens=7`, `max_new_tokens=256`, fixed seed.
 
-| Arm | GSM8K accuracy | TPS (tok/s) | Accept rate | Mean accept length |
-|---|---:|---:|---:|---:|
-| strict | 79.68% | 66.21 | 48.49% | 3.40 |
-| ASD, B=0 | 79.68% (identical) | 72.60 (**+9.7%**) | 48.49% | 3.40 |
-| ASD, q25 (B=2.06) | 79.45% (**−0.23 pp**) | 75.04 (**+13.3%**) | 51.08% | 3.58 |
+| Arm               |        GSM8K accuracy |        TPS (tok/s) | Accept rate | Mean accept length |
+| ----------------- | --------------------: | -----------------: | ----------: | -----------------: |
+| strict            |                79.68% |              66.21 |      48.49% |               3.40 |
+| ASD, B=0          |    79.68% (identical) |  72.60 (**+9.7%**) |      48.49% |               3.40 |
+| ASD, q25 (B=2.06) | 79.45% (**−0.23 pp**) | 75.04 (**+13.3%**) |      51.08% |               3.58 |
 
 Two observations. First, even B=0 is faster than the stock strict path (+9.7%) — an engineering freebie from the adapter implementation. Second, spending a small regret budget (q25) buys another +3.4 points of throughput and lifts the accept rate by 2.6 pp, at a measured accuracy cost of 0.23 pp on GSM8K — well inside a 1.0 pp acceptance budget. Math500 shows the same direction (12.20% → 12.40%, 90.3 → 94.1 tok/s).
 
@@ -48,3 +50,5 @@ Caveats: these are local research-evaluator numbers on fixed-length generation (
 - Applying the same bounded-regret idea to other parallel-decoding regimes
 
 If you work on speculative decoding or serving systems, I'd be glad to hear your thoughts — [issues and PRs welcome](https://github.com/Kissmetothemoon/ASD).
+
+**December 2026 update.** Approximate Speculative Decoding was accepted at AAAI 2027. [Read the paper on arXiv](https://arxiv.org/abs/2608.03447).
