@@ -18,7 +18,9 @@ nav_order: 5
 
 Efficient language model inference, multilingual speculative decoding, diffusion language models, and analog in-memory computing.
 
-[GitHub](https://github.com/Kissmetothemoon) · [Google Scholar](https://scholar.google.com/citations?user=3PW4loAAAAAJ) · [yanruo.f@gmail.com](mailto:yanruo.f@gmail.com)
+[GitHub](https://github.com/Kissmetothemoon) · [Google Scholar](https://scholar.google.com/citations?user=3PW4loAAAAAJ)
+
+Email · [yanruo.f@gmail.com](mailto:yanruo.f@gmail.com) · [ynfeng@buaa.edu.cn](mailto:ynfeng@buaa.edu.cn)
 
 ## Conference papers
 

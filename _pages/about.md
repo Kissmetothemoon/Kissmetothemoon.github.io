@@ -16,7 +16,8 @@ permalink: /
       <nav class="profile-links" aria-label="Research profiles and contact">
         <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
-        <a href="mailto:{{ site.data.socials.email }}">Email</a>
+        <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
+        <a href="mailto:ynfeng@buaa.edu.cn">ynfeng@buaa.edu.cn</a>
       </nav>
     </div>
     <img class="research-portrait" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" width="460" height="460" alt="Relaxing on the grass">
