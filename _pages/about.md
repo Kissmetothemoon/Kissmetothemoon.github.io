@@ -78,6 +78,29 @@ permalink: /
     <p class="related-work">I also work on <a href="{{ '/projects/setcommit/' | relative_url }}">parallel token commitment</a>, <a href="https://arxiv.org/abs/2605.11800">expert routing</a>, and <a href="https://arxiv.org/abs/2607.29076">KV cache protection</a>.</p>
   </section>
 
+  <section aria-labelledby="contributions-heading">
+    <div class="section-heading">
+      <h2 id="contributions-heading">Open-source contributions</h2>
+      <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AKissmetothemoon+-user%3AKissmetothemoon&amp;type=pullrequests">All merged upstream PRs <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="paper-list">
+      <li>
+        <div class="paper-venue">Merged PR <span>#4722</span></div>
+        <div>
+          <h3><a href="https://github.com/huggingface/sentence-transformers/pull/4722">Sentence Transformers</a></h3>
+          <p>Fixed an MS MARCO training example that could use the same passage as both a positive and a hard negative for one query.</p>
+        </div>
+      </li>
+      <li>
+        <div class="paper-venue">Merged PR <span>#2019</span></div>
+        <div>
+          <h3><a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/2019">lmms-eval</a></h3>
+          <p>Documented how to interpret evaluation logs: a single text answer is stored as a string in JSONL, but the scorer receives a list.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <section class="home-notes" aria-labelledby="notes-heading">
     <div class="section-heading">
       <h2 id="notes-heading">Research notes</h2>
